@@ -1,0 +1,40 @@
+services:
+  postgres_db1:
+    image: postgres:16-alpine
+    container_name: postgresdb
+    environment:
+      POSTGRES_USER: thais_user
+      POSTGRES_PASSWORD: contrasena
+      POSTGRES_DB: mi_proyecto_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./init-scripts:/docker-entrypoint-initdb.d
+      - postgres_data:/var/lib/postgresql/data
+
+  dbt:
+    image: ghcr.io/dbt-labs/dbt-postgres:1.8.2
+    container_name: dbt_container
+    volumes:
+      - ./dbt:/usr/app/dbt
+      - ./profiles.yml:/root/.dbt/profiles.yml
+    environment:
+      - DBT_PROFILES_DIR=/usr/app/dbt
+      - DB_HOST=postgres_db1
+      - DB_USER=thais_user
+      - DB_PASSWORD=contrasena
+      - DB_NAME=mi_proyecto_db
+    depends_on:
+      - postgres_db1
+
+  metabase:
+    image: metabase/metabase:latest
+    container_name: metabase_bi
+    ports:
+      - "3000:3000"
+    restart: always
+networks:
+  red_proyecto:
+    driver: bridge
+volumes:
+  postgres_data:

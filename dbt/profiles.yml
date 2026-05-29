@@ -1,0 +1,12 @@
+pipeline_thais:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres_db1
+      user: thais_user
+      password: contrasena
+      port: 5432
+      dbname: mi_proyecto_db
+      schema: staging
+      threads: 4

@@ -1,0 +1,14 @@
+[
+  {"id_usuario": 101, "producto": "Diamante Blanco Corte Brillante 1ct", "cantidad": 1, "precio_unitario": 4500.00, "total": 4500.00, "fecha_venta": "2026-01-12", "id_vendedor": 1},
+  {"id_usuario": 102, "producto": "Anillo Turmalina Paraíba Premium", "cantidad": 1, "precio_unitario": 12000.00, "total": 12000.00, "fecha_venta": "2026-01-20", "id_vendedor": 2},
+  {"id_usuario": 103, "producto": "Pendientes Oro Blanco y Diamantes", "cantidad": 2, "precio_unitario": 1750.00, "total": 3500.00, "fecha_venta": "2026-02-05", "id_vendedor": 3},
+  {"id_usuario": 104, "producto": "Collar Turmalina Paraíba Azul", "cantidad": 1, "precio_unitario": 25000.00, "total": 25000.00, "fecha_venta": "2026-02-14", "id_vendedor": 2},
+  {"id_usuario": 105, "producto": "Diamante Blanco Corte Brillante 1ct", "cantidad": 2, "precio_unitario": 4500.00, "total": 9000.00, "fecha_venta": "2026-03-06", "id_vendedor": 1},
+  {"id_usuario": 106, "producto": "Anillo Turmalina Paraíba Premium", "cantidad": 1, "precio_unitario": 12000.00, "total": 12000.00, "fecha_venta": "2026-03-25", "id_vendedor": 2},
+  {"id_usuario": 107, "producto": "Pulsera Tenis Diamantes 5ct", "cantidad": 1, "precio_unitario": 8500.00, "total": 8500.00, "fecha_venta": "2026-04-03", "id_vendedor": 3},
+  {"id_usuario": 108, "producto": "Pendientes Oro Blanco y Diamantes", "cantidad": 2, "precio_unitario": 3500.00, "total": 7000.00, "fecha_venta": "2026-04-20", "id_vendedor": 1},
+  {"id_usuario": 109, "producto": "Diamante Blanco Corte Brillante 1ct", "cantidad": 1, "precio_unitario": 4500.00, "total": 4500.00, "fecha_venta": "2026-05-02", "id_vendedor": 3},
+  {"id_usuario": 110, "producto": "Collar Turmalina Paraíba Azul", "cantidad": 1, "precio_unitario": 25000.00, "total": 25000.00, "fecha_venta": "2026-05-12", "id_vendedor": 2},
+  {"id_usuario": 101, "producto": "Pulsera Tenis Diamantes 5ct", "cantidad": 1, "precio_unitario": 8500.00, "total": 8500.00, "fecha_venta": "2026-05-15", "id_vendedor": 1},
+  {"id_usuario": 105, "producto": "Anillo Turmalina Paraíba Premium", "cantidad": 1, "precio_unitario": 12000.00, "total": 12000.00, "fecha_venta": "2026-05-18", "id_vendedor": 2}
+]

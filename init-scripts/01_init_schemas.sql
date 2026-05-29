@@ -1,0 +1,6 @@
+CREATE SCHEMA IF NOT EXISTS raw;
+
+CREATE SCHEMA IF NOT EXISTS staging;
+
+ALTER SCHEMA raw OWNER TO thais_user;
+ALTER SCHEMA staging OWNER TO thais_user;

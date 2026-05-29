@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: public        # Este es el primer argumento de tu {{ source('public', 
+    schema: public      # El esquema real en Postgres
+    tables:
+      - name: registro_ventas  # Este es el segundo argumento

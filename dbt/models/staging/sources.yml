@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: public  # O el esquema de Postgres donde vayas a guardar tus tablas brutas
+    tables:
+      - name: usuarios
+      - name: registro_ventas
