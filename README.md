@@ -1,41 +1,55 @@
-======================================================================
-PIPELINE DE INGENIERÍA DE DATOS Y ANALÍTICA: ALTA JOYERÍA Y GEMAS VIP
-======================================================================
+# 💎 Luxury Retail Analytics · Modern Data Stack
 
-Este repositorio contiene el proyecto final de transformación y analítica de datos, estructurado de extremo a extremo utilizando un flujo moderno de datos (Modern Data Stack). El caso de negocio está enfocado en el sector del Retail de Lujo (Alta Joyería, Diamantes y Turmalinas Paraíba).
+> End-to-end **ELT pipeline** for a luxury jewelry retail case (high jewelry, diamonds & Paraíba tourmalines): API ingestion → PostgreSQL → **dbt** star-schema transformations → BI dashboard, fully containerized with **Docker Compose**.
 
-----------------------------------------------------------------------
-JUSTIFICACIÓN DE LA ARQUITECTURA (Cumplimiento de Requisitos)
-----------------------------------------------------------------------
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![dbt](https://img.shields.io/badge/dbt-Transformations-FF694B?logo=dbt&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Warehouse-4169E1?logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Metabase](https://img.shields.io/badge/Metabase-BI-509EE3?logo=metabase&logoColor=white)
 
-1. Ingesta desde Origen de Datos por API (Punto 1 de la Pizarra):
-   Se ha desarrollado e implementado un script automatizado en Python ('ingestor_api.py') que emula la conexión y consumo de un endpoint de API estructurado en formato JSON ('datos_api.json'). Este script sustituye cualquier inserción manual previa, garantizando un flujo limpio y directo hacia la base de datos PostgreSQL de almacenamiento ('postgresdb').
+---
 
-2. Modelado de Datos Relacional y dbt (Punto 2 de la Pizarra):
-   Se han adaptado y modificado los archivos estructurados de consultas (.SQL) dentro del entorno dbt. Se ha diseñado un modelo analítico en estrella que limpia las transacciones en bruto del origen y las enriquece mediante cruces relacionales avanzados, abstrayendo la lógica de negocio en la tabla de hechos final: 'Fct Ventas Usuarios'.
+## 🗺️ Architecture
 
-3. Compilación e Infraestructura Docker (Punto 3 de la Pizarra):
-   Todo el pipeline está contenerizado mediante Docker y coordinado con Docker Compose. Al ejecutar el comando de compilación, el sistema procesa los datos de la API de forma aislada, actualiza las tablas relacionales y expone el resultado final directamente al entorno analítico.
+```
+JSON API (simulated) ──► ingestor_api.py ──► PostgreSQL (raw)
+                                                  │
+                                          dbt run │  staging ─► marts
+                                                  ▼
+                                        fct_ventas_usuarios (star schema)
+                                                  │
+                                                  ▼
+                                          Metabase dashboard
+```
 
-4. Consumo Analítico y Dashboard de Negocio:
-   La tabla final optimizada es consumida desde Metabase, donde se han respondido preguntas de negocio críticas de manera visual:
-   - Volumen de facturación total según categorías de producto de alta joyería.
-   - Rendimiento e ingresos comerciales desglosados geográficamente por boutique de lujo (Madrid, Marbella, Mallorca).
-   - Identificación y ticket medio de clientes VIP de la marca.
+| Layer | What happens | Where |
+|-------|--------------|-------|
+| **Ingestion** | Python script consumes a JSON API endpoint and loads raw transactions | `ingestor_api.py` |
+| **Staging** | Cleaning and typing of raw sales & users | `dbt/models/staging/` |
+| **Marts** | Star-schema fact table enriched via relational joins | `dbt/models/marts/fct_ventas_usuarios.sql` |
+| **BI** | Revenue by product category, per-boutique performance (Madrid · Marbella · Mallorca), VIP customer ticket analysis | Metabase |
 
-----------------------------------------------------------------------
-INSTRUCCIONES PARA EJECUTAR EL PIPELINE
-----------------------------------------------------------------------
+---
 
-Para replicar y compilar la tubería completa de datos, ejecute la siguiente secuencia de comandos en la terminal:
+## ▶️ How to run
 
-# Step 1: Levantar el entorno de contenedores (Postgres y Metabase)
+```bash
+# 1 · Start the environment (PostgreSQL + Metabase)
 docker compose up -d
 
-# Step 2: Ejecutar el ingestor que consume los datos de la API simulada
-docker run --rm -i --network=proyecto_default -v ~/proyecto:/app -w /app python:3.11-slim sh -c "pip install psycopg2-binary --quiet && python ingestor_api.py"
+# 2 · Ingest data from the simulated API
+docker run --rm -i --network=proyecto_default -v ~/proyecto:/app -w /app \
+  python:3.11-slim sh -c "pip install psycopg2-binary --quiet && python ingestor_api.py"
 
-# Step 3: Compilar la transformación en la pipe con dbt
+# 3 · Run the dbt transformations
 docker compose run --rm dbt run --profiles-dir /usr/app/dbt
+```
 
-======================================================================
+Copy `.env.example` to `.env` and set your own local credentials before starting.
+
+---
+
+## 👤 Author
+
+**Thaís Brandão** — Data Engineering & AI · [GitHub](https://github.com/thaisbrandao)

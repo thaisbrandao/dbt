@@ -1,0 +1,21 @@
+# Secrets
+.env
+profiles.yml
+**/profiles.yml
+
+# dbt artifacts
+dbt/target/
+target/
+dbt_packages/
+logs/
+*.log
+
+# Editor / OS junk
+*.swp
+*.save
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
